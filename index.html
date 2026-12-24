@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0d"><meta name="description" content="INFINITE LIFE — private virtual wealth universe">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+  <title>INFINITE LIFE — ILC</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="config.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar"><a class="brand" href="#home"><span class="brand-mark">IL</span><span>INFINITE <b>LIFE</b><small>PRIVATE VIRTUAL UNIVERSE</small></span></a><div class="top-right"><span id="connection" class="connection">● OFFLINE</span><button id="logoutBtn" class="text-button hidden">Sign out</button></div></header>
+  <main>
+    <section id="authView" class="auth-layout">
+      <div class="hero-copy"><div class="eyebrow">YOUR WORLD. YOUR FORTUNE.</div><h1>Live beyond<br><em>limits.</em></h1><p>A private virtual universe for extraordinary purchases, dream properties, supercars and unforgettable journeys.</p><div class="hero-points"><span>✦ Fixed virtual fortune</span><span>✦ Private account</span><span>✦ Your personal collection</span></div></div>
+      <form id="loginForm" class="glass auth-card"><div class="eyebrow">MEMBER ACCESS</div><h2>Welcome back</h2><p class="muted">Sign in to enter your private universe.</p><label>Email address<input id="email" type="email" autocomplete="username" required placeholder="you@example.com"></label><label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Your password"></label><button class="gold-button full" type="submit">ENTER INFINITE LIFE <span>→</span></button><div id="authMessage" class="message" role="status">Access is invitation-only. New accounts are created by the owner.</div><p class="tiny-note">ILC is a fictional in-platform credit with no cash value.</p></form>
+    </section>
+    <section id="appView" class="hidden">
+      <div class="welcome-row"><div><div class="eyebrow">PERSONAL WEALTH UNIVERSE</div><h1>Good to see you<span class="gold">.</span></h1><p class="muted">Your world is ready. Make it extraordinary.</p></div><div class="member-pill"><span class="live-dot"></span> PRIVATE ACCOUNT</div></div>
+      <section class="balance-card"><div class="balance-top"><div><div class="eyebrow">AVAILABLE FORTUNE</div><div id="balance" class="balance-number">— <small>ILC</small></div><div class="balance-caption">Infinite Life Credits · Virtual currency only</div></div><div class="coin-orbit"><span>ILC</span></div></div><div class="balance-bottom"><div><span class="stat-label">TOTAL SPENT</span><strong id="totalSpent">0 ILC</strong></div><div><span class="stat-label">ITEMS OWNED</span><strong id="ownedCount">0</strong></div><div><span class="stat-label">ACCOUNT STATUS</span><strong class="status-gold">PRIVATE</strong></div></div></section>
+      <nav class="tabs" aria-label="Main navigation"><button class="tab active" data-tab="discover">Discover</button><button class="tab" data-tab="collection">My collection</button><button class="tab" data-tab="activity">Activity</button></nav>
+      <section id="discoverPanel" class="panel"><div class="section-heading"><div><div class="eyebrow">THE GOOD LIFE</div><h2>Explore your universe</h2></div><div id="categoryFilters" class="filters"></div></div><div id="productGrid" class="product-grid"><div class="loading">Loading your universe…</div></div></section>
+      <section id="collectionPanel" class="panel hidden"><div class="section-heading"><div><div class="eyebrow">YOUR PRIVATE ASSETS</div><h2>My collection</h2></div></div><div id="collectionGrid" class="product-grid"></div></section>
+      <section id="activityPanel" class="panel hidden"><div class="section-heading"><div><div class="eyebrow">YOUR FINANCIAL FOOTPRINT</div><h2>Activity</h2></div></div><div id="activityList" class="activity-list"></div></section>
+      <footer class="app-footer">INFINITE LIFE <span>·</span> ILC has no real-world monetary value. Purchases are virtual and non-refundable.</footer>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button id="closeModal" class="modal-close" aria-label="Close">×</button><div class="eyebrow">CONFIRM YOUR PURCHASE</div><h2 id="modalTitle">Make it yours</h2><p id="modalDescription" class="muted"></p><div class="modal-price" id="modalPrice"></div><p class="tiny-note">This will deduct virtual ILC from your fixed balance. No real money is involved.</p><button id="confirmPurchase" class="gold-button full">CONFIRM PURCHASE</button></div></div>
+</body></html>
